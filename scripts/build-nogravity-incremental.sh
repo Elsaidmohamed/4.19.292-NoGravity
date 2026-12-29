@@ -17,6 +17,10 @@ elif [[ -d /tmp/llvm14-tools ]]; then
   export PATH="/tmp/llvm14-tools:$PATH"
 fi
 
+if [[ -d "$ROOT_DIR/toolchain/cross/bin" ]]; then
+  export PATH="$ROOT_DIR/toolchain/cross/bin:$PATH"
+fi
+
 if ! command -v clang >/dev/null 2>&1; then
   echo "Clang 14 غير موجود. فك toolchain/clang-14 من Release asset أولًا." >&2
   exit 1
